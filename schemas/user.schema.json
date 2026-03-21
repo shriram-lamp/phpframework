@@ -1,0 +1,102 @@
+{
+    "module": "User",
+    "tableName": "users",
+    "tenantScoped": false,
+    "softDelete": true,
+    "apiEndpoints": {
+        "public": [],
+        "private": [
+            "index",
+            "show",
+            "store",
+            "update",
+            "destroy"
+        ]
+    },
+    "fields": [
+        {
+            "name": "id",
+            "type": "bigint",
+            "primaryKey": true,
+            "autoIncrement": true,
+            "nullable": false
+        },
+        {
+            "name": "tenant_id",
+            "type": "bigint",
+            "nullable": true,
+            "index": true
+        },
+        {
+            "name": "name",
+            "type": "varchar",
+            "length": 255,
+            "nullable": false
+        },
+        {
+            "name": "email",
+            "type": "varchar",
+            "length": 255,
+            "nullable": false,
+            "unique": true
+        },
+        {
+            "name": "password",
+            "type": "varchar",
+            "length": 255,
+            "nullable": false,
+            "hidden": true
+        },
+        {
+            "name": "role_id",
+            "type": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "email_verified_at",
+            "type": "timestamp",
+            "nullable": true
+        },
+        {
+            "name": "remember_token",
+            "type": "varchar",
+            "length": 100,
+            "nullable": true,
+            "hidden": true
+        },
+        {
+            "name": "created_at",
+            "type": "timestamp",
+            "nullable": true
+        },
+        {
+            "name": "updated_at",
+            "type": "timestamp",
+            "nullable": true
+        },
+        {
+            "name": "deleted_at",
+            "type": "timestamp",
+            "nullable": true
+        }
+    ],
+    "relations": [
+        {
+            "type": "belongsTo",
+            "model": "Role",
+            "foreignKey": "role_id",
+            "ownerKey": "id"
+        }
+    ],
+    "validation": {
+        "store": {
+            "name": "required|min:2|max:255",
+            "email": "required|email|unique:users",
+            "password": "required|min:8"
+        },
+        "update": {
+            "name": "nullable|min:2|max:255",
+            "email": "nullable|email"
+        }
+    }
+}

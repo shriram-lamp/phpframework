@@ -1,0 +1,79 @@
+{
+    "module": "Role",
+    "tableName": "roles",
+    "tenantScoped": false,
+    "softDelete": false,
+    "apiEndpoints": {
+        "public": [],
+        "private": [
+            "index",
+            "show",
+            "store",
+            "update",
+            "destroy"
+        ]
+    },
+    "fields": [
+        {
+            "name": "id",
+            "type": "bigint",
+            "primaryKey": true,
+            "autoIncrement": true,
+            "nullable": false
+        },
+        {
+            "name": "name",
+            "type": "varchar",
+            "length": 100,
+            "nullable": false,
+            "unique": true
+        },
+        {
+            "name": "display_name",
+            "type": "varchar",
+            "length": 255,
+            "nullable": true
+        },
+        {
+            "name": "description",
+            "type": "text",
+            "nullable": true
+        },
+        {
+            "name": "permissions",
+            "type": "json",
+            "nullable": true,
+            "_comment": "JSON array of permission strings e.g. [\"users.read\",\"posts.write\"]"
+        },
+        {
+            "name": "created_at",
+            "type": "timestamp",
+            "nullable": true
+        },
+        {
+            "name": "updated_at",
+            "type": "timestamp",
+            "nullable": true
+        }
+    ],
+    "relations": [
+        {
+            "type": "hasMany",
+            "model": "User",
+            "foreignKey": "role_id",
+            "localKey": "id"
+        }
+    ],
+    "validation": {
+        "store": {
+            "name": "required|min:2|max:100|unique:roles",
+            "display_name": "nullable|max:255",
+            "permissions": "nullable"
+        },
+        "update": {
+            "name": "nullable|min:2|max:100",
+            "display_name": "nullable|max:255",
+            "permissions": "nullable"
+        }
+    }
+}
