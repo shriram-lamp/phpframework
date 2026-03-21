@@ -1,0 +1,33 @@
+# Environment
+.env
+
+# Composer dependencies
+/vendor/
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Uploaded files (keep directory)
+/storage/uploads/*
+!/storage/uploads/.gitkeep
+
+# Log files
+/storage/logs/*.log
+!/storage/logs/.gitkeep
+
+# Generated migrations
+/migrations/*.sql
+
+# Cache
+/storage/cache/*
+!/storage/cache/.gitkeep
+
+# PHPUnit
+/coverage/
